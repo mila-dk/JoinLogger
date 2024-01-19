@@ -91,6 +91,28 @@ public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
                             sender.sendMessage("Firework-on-join: Disabled");
                             sender.sendMessage(" ");
                         }
+                        if (main.getConfig().getBoolean("JoinTitle")) {
+                            sender.sendMessage("JoinTitle: Enabled");
+                            sender.sendMessage(" ");
+                            String title = main.getConfig().getString("Title");
+                            title = title.replace("%player%", sender.getName());
+                            title = ChatColor.translateAlternateColorCodes('&', title);
+
+                            String subT = main.getConfig().getString("Subtitle");
+                            subT = subT.replace("%player%", sender.getName());
+                            title = ChatColor.translateAlternateColorCodes('&', subT);
+                            sender.sendMessage("Title: " + title);
+                            sender.sendMessage("Subtitle: " + subT);
+
+                            sender.sendMessage("fadeInTitle: " + ticksToSec(main.getConfig().getInt("fadeInTitle")) + "s. ticks: " + main.getConfig().getInt("fadeInTitle"));
+                            sender.sendMessage("stayInTitle: " + ticksToSec(main.getConfig().getInt("stayInTitle")) + "s. ticks: " + main.getConfig().getInt("stayInTitle"));
+                            sender.sendMessage("fadeOutTitle: " + ticksToSec(main.getConfig().getInt("fadeOutTitle")) + "s. ticks: " + main.getConfig().getInt("fadeOutTitle"));
+
+
+                        } else {
+                            sender.sendMessage("JoinTitle: Disabled");
+                            sender.sendMessage(" ");
+                        }
                     } else {
                         sender.sendMessage(ChatColor.RED + "You don't have access");
                     }
@@ -98,6 +120,10 @@ public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
             }
         }
         return false;
+    }
+
+    public int ticksToSec(int i) {
+        return i * 20;
     }
 
     @Override

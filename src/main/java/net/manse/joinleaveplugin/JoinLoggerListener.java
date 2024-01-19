@@ -40,8 +40,27 @@ public class JoinLoggerListener implements Listener {
 
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
-        if (main.getConfig().getBoolean("FireworkOnJoin")) {
 
+        if (main.getConfig().getBoolean("JoinTitle")) {
+
+            String msg = main.getConfig().getString("Title");
+            String subTitle = main.getConfig().getString("Subtitle");
+            int stay = main.getConfig().getInt("stayInTitle");
+            int out = main.getConfig().getInt("fadeOutTitle");
+            int in = main.getConfig().getInt("fadeInTitle");
+            if (msg != null && subTitle != null) {
+
+                msg = msg.replace("%player%",e.getPlayer().getName());
+                msg = ChatColor.translateAlternateColorCodes('&', msg);
+                subTitle = subTitle.replace("%player%",e.getPlayer().getName());
+                subTitle = ChatColor.translateAlternateColorCodes('&', subTitle);
+
+                e.getPlayer().sendTitle(msg, subTitle, in, stay, out);
+            }
+        }
+
+
+        if (main.getConfig().getBoolean("FireworkOnJoin")) {
             Color fireworkColor = Color.AQUA;
             Type type = Type.STAR;
             String ConfigType = main.getConfig().getString("FireworkType");

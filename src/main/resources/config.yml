@@ -24,9 +24,15 @@ FireworkColor: 'RED' # Possible color's: [RED | BLUE | AQUA | YELLOW | PURPLE | 
 FireworkType: 'STAR' # Possible Type's: [STAR | CREEPER | BURST | BALL_LARGE]
 
 # if set to false you won't get a tittle when you join
-JoinTittle: true
+JoinTitle: true
 
 # Set the tittle & subtitle
 Title: Hello
 Subtitle: %player%
+
+fadeInTitle: 20
+stayInTitle: 100
+fadeOutTitle: 20
+# 20 = 1 second
+
 
