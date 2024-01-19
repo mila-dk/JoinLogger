@@ -1,0 +1,32 @@
+# <---------------------------------------------------------------------------> #
+# <                     JoinLogger config file                                > #
+# <---------------------------------------------------------------------------> #
+# <              Our discord https://discord.gg/NUKknRGkmB                    > #
+# <---------------------------------------------------------------------------> #
+
+# Enable/Disable join and leave features
+Join-message: true
+Leave-message: true
+# Placeholders:
+# %player%
+# & (color codes)
+# &r (resets color/type)
+
+# Leave-message:
+LeaveMSG: '&b&l%player% left this server'
+# Join message:
+JoinMSG: '&b&l%player% joined this server'
+
+# Set if there spawns a firework when you join!
+FireworkOnJoin: true
+FireworkPower: 1 # Max 3
+FireworkColor: 'RED' # Possible color's: [RED | BLUE | AQUA | YELLOW | PURPLE | LIME | BLACK | MAROON | GREEN]
+FireworkType: 'STAR' # Possible Type's: [STAR | CREEPER | BURST | BALL_LARGE]
+
+# if set to false you won't get a tittle when you join
+JoinTittle: true
+
+# Set the tittle & subtitle
+Title: Hello
+Subtitle: %player%
+
