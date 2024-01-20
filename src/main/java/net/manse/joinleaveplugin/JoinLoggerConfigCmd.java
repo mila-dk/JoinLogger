@@ -12,14 +12,13 @@ import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
 
-    private JoinLogger main;
+    private final JoinLogger main;
 
     public JoinLoggerConfigCmd(JoinLogger main) {
         this.main = main;
@@ -41,41 +40,47 @@ public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
                     }
                 } else if (arg.equalsIgnoreCase("get") || arg.equalsIgnoreCase("grep")) {
                     if (sender.hasPermission("JoinLogger.admin.config.getConfig")) {
+                        // Displaying the header with Discord link
                         sender.sendMessage("# <----------------------------------> #");
                         sender.sendMessage("# <            JoinLogger config file           > #");
                         sender.sendMessage("# <----------------------------------> #");
                         TextComponent discordLink = new TextComponent("# <   Our discord discord.gg/NUKknRGk8     > #");
-                        discordLink.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL,"https://discord.gg/NUKknRGkmB"));;
+                        discordLink.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://discord.gg/NUKknRGkmB"));
                         sender.spigot().sendMessage(discordLink);
                         sender.sendMessage("# <----------------------------------> #");
                         sender.sendMessage(" ");
+
+                        // Displaying join and leave messages
                         String joinMSG = main.getConfig().getString("JoinMSG");
-                        joinMSG = ChatColor.translateAlternateColorCodes('&', joinMSG);
+                        if (joinMSG != null) {
+                            joinMSG = ChatColor.translateAlternateColorCodes('&', joinMSG);
+                            joinMSG = joinMSG.replace("%player%", sender.getName());
 
-                        joinMSG = joinMSG.replace("%player%", sender.getName());
-
-
-                        if (main.getConfig().getBoolean("Join-message")) {
-                            sender.sendMessage("Join msg: " + joinMSG);
-                        } else {
-                            sender.sendMessage("Join msg: " + ChatColor.UNDERLINE + "disabled");
+                            if (main.getConfig().getBoolean("Join-message")) {
+                                sender.sendMessage("Join msg: " + joinMSG);
+                            } else {
+                                sender.sendMessage("Join msg: " + ChatColor.UNDERLINE + "disabled");
+                            }
                         }
+
                         String leaveMSG = main.getConfig().getString("LeaveMSG");
-                        leaveMSG = ChatColor.translateAlternateColorCodes('&', leaveMSG);
+                        if (leaveMSG != null) {
+                            leaveMSG = ChatColor.translateAlternateColorCodes('&', leaveMSG);
+                            leaveMSG = leaveMSG.replace("%player%", sender.getName());
 
-                        leaveMSG = leaveMSG.replace("%player%", sender.getName());
-
-                        if (main.getConfig().getBoolean("Leave-message")) {
-                            sender.sendMessage("Leave msg: " + leaveMSG);
-                        } else {
-                            sender.sendMessage("Leave msg: " + ChatColor.UNDERLINE + "disabled");
+                            if (main.getConfig().getBoolean("Leave-message")) {
+                                sender.sendMessage("Leave msg: " + leaveMSG);
+                            } else {
+                                sender.sendMessage("Leave msg: " + ChatColor.UNDERLINE + "disabled");
+                            }
                         }
-
                         sender.sendMessage(" ");
                         sender.sendMessage("Placeholder's:");
                         sender.sendMessage("  %player%");
                         sender.sendMessage("  &" + ChatColor.MAGIC + "1");
                         sender.sendMessage("  ");
+
+                        // Displaying firework settings
                         if (main.getConfig().getBoolean("FireworkOnJoin")) {
                             sender.sendMessage("Firework-on-join: Enabled");
                             int power = main.getConfig().getInt("FireworkPower");
@@ -91,6 +96,8 @@ public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
                             sender.sendMessage("Firework-on-join: Disabled");
                             sender.sendMessage(" ");
                         }
+
+                        // Displaying join title settings
                         if (main.getConfig().getBoolean("JoinTitle")) {
                             sender.sendMessage("JoinTitle: Enabled");
                             sender.sendMessage(" ");
@@ -100,14 +107,13 @@ public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
 
                             String subT = main.getConfig().getString("Subtitle");
                             subT = subT.replace("%player%", sender.getName());
-                            title = ChatColor.translateAlternateColorCodes('&', subT);
+                            subT = ChatColor.translateAlternateColorCodes('&', subT);
                             sender.sendMessage("Title: " + title);
                             sender.sendMessage("Subtitle: " + subT);
 
                             sender.sendMessage("fadeInTitle: " + ticksToSec(main.getConfig().getInt("fadeInTitle")) + "s. ticks: " + main.getConfig().getInt("fadeInTitle"));
                             sender.sendMessage("stayInTitle: " + ticksToSec(main.getConfig().getInt("stayInTitle")) + "s. ticks: " + main.getConfig().getInt("stayInTitle"));
                             sender.sendMessage("fadeOutTitle: " + ticksToSec(main.getConfig().getInt("fadeOutTitle")) + "s. ticks: " + main.getConfig().getInt("fadeOutTitle"));
-
 
                         } else {
                             sender.sendMessage("JoinTitle: Disabled");
@@ -123,7 +129,7 @@ public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
     }
 
     public int ticksToSec(int i) {
-        return i * 20;
+        return i / 20;
     }
 
     @Override
@@ -137,4 +143,4 @@ public class JoinLoggerConfigCmd implements CommandExecutor, TabCompleter {
         }
         return null;
     }
-    }
+}

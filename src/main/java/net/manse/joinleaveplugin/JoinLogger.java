@@ -6,7 +6,6 @@ public final class JoinLogger extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // Plugin startup logic
         //Config
         getConfig().options().copyDefaults();
         saveDefaultConfig();
