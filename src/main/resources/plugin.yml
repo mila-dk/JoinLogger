@@ -1,20 +1,14 @@
 name: JoinLogger
-version: '1.0.0'
-main: net.manse.joinleaveplugin.JoinLogger
-api-version: '1.20'
+version: '${version}'
+main: net.mila.joinlogger.JoinLoggerPlugin
+api-version: '1.21.11'
+folia-supported: true
 commands:
   config:
     description: config related commands!
     aliases:
       - LoggerConfig
-    permission: JoinLogger.admin.config.getConfig
 permissions:
-  JoinLogger.admin.config.getConfig:
-    aliases:
-      - joinlogger
-      - joinmessage
-    description: gives access to /config
-    default: op
   JoinLogger.admin.config.reload:
     description: gives access to /config reload
     default: op

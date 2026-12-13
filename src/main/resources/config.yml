@@ -1,8 +1,6 @@
 # <--------------------------------------------------------------------------->
 # <                     JoinLogger config file                                >
 # <--------------------------------------------------------------------------->
-# <              Our discord https://discord.gg/NUKknRGkmB                    >
-# <--------------------------------------------------------------------------->
 
 # Enable/Disable join and leave features
 Join-message: true
@@ -10,8 +8,8 @@ Leave-message: true
 
 # Placeholders:
 # %player%
-# & (color codes)
-# &r (resets color/type)
+# Use legacy & color codes or MiniMessage tags per message, for example:
+# &b&l%player% and <aqua><bold>%player%</bold></aqua>
 
 # Leave message:
 LeaveMSG: '&b&l%player% left this server'
